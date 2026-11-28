@@ -10,27 +10,27 @@
 /* VOICE: calm, trustworthy office utility; plain words, no hype
    IDEA: a redacted document (墨塗り) — sensitive words become ink bars
    PICTURE: the live two-pane tool itself; masked words drawn as black bars
-   COLOUR and TYPE: white paper, sumi ink, concrete planes, signal yellow on hover/focus; Hanken Grotesk + Noto Sans JP
+   COLOUR and TYPE: white paper, deep teal for masks and actions, pale teal planes, mint on hover/focus; Hanken Grotesk + Noto Sans JP
    LAYOUT: modest title, settings strip, input | result side by side, dictionary + mapping + restore below */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171716);--ink:light-dark(#141413,#ecebe7);--sub:light-dark(#5c5b57,#a9a8a2);--plane:light-dark(#ecebe7,#232321);--line:light-dark(#d8d7d2,#363633);--card:light-dark(#ffffff,#1d1d1b);--acc:#ffe14d}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a19);--ink:light-dark(#10302d,#e3f1ef);--sub:light-dark(#4f6b68,#9dbab6);--plane:light-dark(#e6f3f1,#16302d);--line:light-dark(#c9e1dd,#284541);--card:light-dark(#ffffff,#122422);--tl:light-dark(#0f766e,#2dbfae);--on:light-dark(#ffffff,#06201d);--acc:#8ff0dc}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:700;text-wrap:balance}
-h1 .bar{background:var(--ink);color:var(--bg);padding:0 .2em;border-radius:3px}
+h1 .bar{background:var(--tl);color:var(--on);padding:0 .2em;border-radius:3px}
 h2{font-size:17px;margin:0;font-weight:700}
 .lead{margin:0;color:var(--sub);max-width:62ch}
 .safe{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;background:var(--plane);padding:6px 12px;border-radius:999px}
-.safe i{width:8px;height:8px;border-radius:50%;background:#2f9e5b;display:inline-block}
+.safe i{width:8px;height:8px;border-radius:50%;background:var(--tl);display:inline-block}
 .strip{background:var(--plane);border-block:1px solid var(--line)}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start}
 .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .grp>span{font-size:13px;color:var(--sub);width:100%}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:14px;user-select:none}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:has(input:checked){background:var(--tl);color:var(--on);border-color:var(--tl)}
 .chip:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .chip b{font-weight:600;font-size:12px;opacity:.75}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -45,12 +45,12 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 .prev table{border-collapse:collapse;margin:4px 0;font-size:15px;white-space:nowrap}
 .prev td{border:1px solid var(--line);padding:4px 10px}
 .prev tr:first-child td{background:var(--plane);font-weight:500}
-mark{background:var(--ink);color:var(--bg);padding:0 .25em;border-radius:3px;cursor:pointer;font-size:.92em}
-mark:hover,mark:focus-visible{background:var(--acc);color:#141413;outline:none}
+mark{background:var(--tl);color:var(--on);padding:0 .25em;border-radius:3px;cursor:pointer;font-size:.92em}
+mark:hover,mark:focus-visible{background:var(--acc);color:#06201d;outline:none}
 button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--ink)}
+button:hover{border-color:var(--tl)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button.pri{background:var(--tl);color:var(--on);border-color:var(--tl);font-weight:600}
 .cols{padding:10px 14px;border-top:1px solid var(--line);display:none;gap:8px;flex-wrap:wrap;align-items:center}
 .cols.on{display:flex}
 .cols>span{font-size:13px;color:var(--sub)}
@@ -72,7 +72,7 @@ label.t{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
 details{margin-top:10px;font-size:14px}
 summary{cursor:pointer;color:var(--sub);min-height:32px}
 .note{font-size:13px;color:var(--sub);margin:24px 0 0;max-width:80ch}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--tl);color:var(--on);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
 #toast.on{opacity:1;transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:900px){.grid,.low{grid-template-columns:minmax(0,1fr)}#src,.prev{min-height:260px}}
@@ -107,7 +107,7 @@ summary{cursor:pointer;color:var(--sub);min-height:32px}
       <div class="ph"><h2>マスク後</h2>
         <div class="acts"><button class="pri" id="copyOut">結果をコピー</button></div></div>
       <div class="prev" id="prev" aria-live="polite"></div>
-      <div class="foot">黒いラベルをクリックすると、その語はマスク対象から外れます（「マスクしない語」に追加）。</div>
+      <div class="foot">色のついたラベルをクリックすると、その語はマスク対象から外れます（「マスクしない語」に追加）。</div>
     </div>
   </div>
 
